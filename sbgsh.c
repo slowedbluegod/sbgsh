@@ -162,6 +162,16 @@ char **sbgsh_split_line(char *line) {
   return tokens;
 }
 
+char *getcurdir(void) {
+  char *cwd = malloc(256);
+
+  if (getcwd(cwd, 256) == NULL) {
+    perror("getcwd() error");
+  }
+  else {
+    return cwd;
+  }
+}
 // ------------------------------------------------------------------------------------
 
 void sbgsh_loop(void) {
@@ -170,7 +180,8 @@ void sbgsh_loop(void) {
   int status; // Status of the shell
   
   do {
-    printf("- > ");
+    printf("%s", getcurdir());
+    printf(" - > ");
 
     // A couple of functions:
     // bgsh_read_line - reads input from user
