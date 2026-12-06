@@ -167,7 +167,7 @@ char *getcurdir(void) {
 
   if (getcwd(cwd, 256) == NULL) {
     perror("getcwd() error");
-    free(256);
+    free(cwd);
   }
   else {
     return cwd;
